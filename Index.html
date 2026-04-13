@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gaming Reward System</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+background:#05060a;
+color:#fff;
+overflow-x:hidden;
+}/* Background particles */ .particles{ position:fixed; width:100%; height:100%; z-index:-1; background:radial-gradient(circle at 20% 20%, rgba(0,255,120,0.15), transparent 40%), radial-gradient(circle at 80% 30%, rgba(0,180,255,0.15), transparent 40%), radial-gradient(circle at 50% 80%, rgba(0,255,255,0.08), transparent 40%); animation:moveBg 10s infinite alternate; } @keyframes moveBg{ 0%{transform:scale(1);} 100%{transform:scale(1.2);} }
+
+.container{ max-width:1000px; margin:auto; padding:20px; }
+
+.glass{ background:rgba(255,255,255,0.05); backdrop-filter:blur(10px); border:1px solid rgba(0,255,200,0.2); border-radius:15px; padding:20px; box-shadow:0 0 20px rgba(0,255,200,0.1); }
+
+h1{ font-size:2.5rem; text-align:center; color:#00ffcc; text-shadow:0 0 10px #00ffcc; }
+
+.sub{ text-align:center; opacity:0.8; margin-top:5px; }
+
+.section{ margin-top:20px; }
+
+.reward-card{ text-align:center; padding:25px; border-radius:15px; background:rgba(0,0,0,0.4); border:1px solid rgba(0,255,200,0.3); }
+
+.progress{ width:100%; height:10px; background:#222; border-radius:10px; overflow:hidden; margin-top:10px; }
+
+.progress-bar{ height:100%; width:90%; background:linear-gradient(90deg,#00ffcc,#0066ff); }
+
+button{ padding:15px 25px; margin-top:15px; border:none; cursor:pointer; border-radius:10px; font-size:1rem; color:#000; font-weight:bold; background:linear-gradient(90deg,#00ffcc,#00aaff); box-shadow:0 0 15px #00ffcc; transition:0.3s; } button:hover{ transform:scale(1.05); }
+
+.grid{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+
+@media(max-width:768px){ .grid{grid-template-columns:1fr;} h1{font-size:1.8rem;} }
+
+.notification{ font-size:0.9rem; opacity:0.8; margin-top:5px; }
+
+.timer{ color:#ffcc00; font-weight:bold; }
+
+.hidden{display:none;}
+
+.spin-box{ text-align:center; margin-top:20px; }
+
+</style>
+</head>
+<body>
+<div class="particles"></div><div class="container"><!-- HEADER --><h1>🎉 Congratulations Gamer!</h1>
+<p class="sub">Your verification is complete</p><!-- USER --><div class="glass section">
+<p>Welcome, <span id="username">Player</span></p>
+</div><!-- REWARD --><div class="glass section reward-card">
+<h2>You are eligible to unlock gaming rewards</h2>
+<p>Estimated Reward: <b>250 - 950 Coins</b></p><div class="progress"><div class="progress-bar"></div></div>
+<p>Almost done...</p><button onclick="spin()">🎁 Tap Mystery Box</button>
+
+<div id="spinResult" class="notification"></div>
+</div><!-- LIVE FEEL --><div class="glass section">
+<p>👥 Users online: <span id="users">120</span>+</p>
+<p class="notification" id="live"></p>
+<p class="timer">Offer expires in <span id="time">10:00</span></p>
+</div><!-- CTA --><div class="glass section" style="text-align:center;">
+<button onclick="claim()">🎁 Claim My Reward</button>
+</div></div><script>
+let user = prompt("Enter your Minecraft username:");
+document.getElementById("username").innerText = user || "Player";
+
+// countdown
+let seconds = 600;
+setInterval(()=>{
+let m = Math.floor(seconds/60);
+let s = seconds%60;
+document.getElementById("time").innerText = m+":"+(s<10?"0":"")+s;
+seconds--;
+},1000);
+
+// fake live updates
+let msgs=[
+"Alex just unlocked rewards",
+"Steve completed verification",
+"A user claimed bonus coins"
+];
+setInterval(()=>{
+document.getElementById("live").innerText = msgs[Math.floor(Math.random()*msgs.length)];
+},3000);
+
+// spin box
+function spin(){
+let rewards=["100 Coins","250 Coins","500 Coins","750 Coins","1000 Coins"];
+let res=rewards[Math.floor(Math.random()*rewards.length)];
+document.getElementById("spinResult").innerText="You won "+res+" 🎉";
+}
+
+function claim(){
+window.location.href="https://example.com";
+}
+</script></body>
+</html>
